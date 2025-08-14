@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="Stylesheet" href="./empdetails.css">
+    <script src="./empManager.js"></script>
+    <script>
+
+function renderTable(empList = mgr.getAllEmp()) {
+    const tbody = document.querySelector("#empTable tbody");
+    tbody.innerHTML = ""; // Clear previous rows
+
+    empList.forEach(emp => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+            <td>${emp.id}</td>
+            <td>${emp.name}</td>
+            <td>${emp.address}</td>
+            <td>${emp.salary}</td>
+        `;
+        tbody.appendChild(row);
+    });
+}
+
+
+        window.addEventListener("load", mapEvent);
+        function mapEvent() {
+    document.getElementById("sub").addEventListener("click", addRecord);
+
+    const links = document.querySelectorAll("nav a");
+    links[0].addEventListener("click", addRecord);       // Add
+    links[1].addEventListener("click", removeRecord);    // Remove
+    links[2].addEventListener("click", viewRecord);      // View
+    links[3].addEventListener("click", updateRecord);    // Update
+    links[4].addEventListener("click", viewAllRecords);  // View All
+}
+         const mgr = new EmployeeRepo();
+       function addRecord() {
+    const id = document.getElementById("empId").value;
+    const name = document.getElementById("empname").value;
+    const address = document.getElementById("empAdd").value;
+    const salary = document.getElementById("empsalary").value;
+    const emp = new Employee(id, name, address, salary);
+    mgr.addEmp(emp);
+    alert("Employee added successfully");
+    //renderTable(); // Refresh table
+}
+
+function viewAllRecords() {
+    const list = mgr.getAllEmp();
+    if (list.length === 0) {
+        alert("No employees found");
+        return;
+    }
+    renderTable(); // Show in table instead of alert
+}
+
+        function removeRecord(){
+            const id=prompt("Enter the employee ID to remove:");
+            mgr.removeEmp(id);
+            alert("Employee removed (if ID existed)");
+        }
+        function viewRecord(){
+            const id=prompt("Enter the employee ID to view the details: ");
+            const emp = mgr.getEmp(id);
+            if (emp) {
+                renderTable([emp]);
+                } else {
+                alert("Employee not found");
+            }
+        }
+        function updateRecord() {
+            const id = prompt("Enter Employee ID to update:");
+            const name = prompt("Enter new name:");
+            const address = prompt("Enter new address:");
+            const salary = prompt("Enter new salary:");
+            const emp = new Employee(id, name, address, salary);
+            mgr.updateEmp(emp);
+            alert("Employee updated (if ID existed)");
+        }
+    </script>
+</head>
+<body>
+    <h1>WELCOME TO EMPLOYEE DETAILS</h1>
+    <article>
+<div>
+        <nav>
+            <a href="#">AddEmployee</a>
+            <a href="#">Remove</a>
+            <a href="#"> View Employee</a>
+            <a href="#">Update Emp</a>
+            <a href="#"> View All Employee</a>
+        </nav>
+    </div>
+       <div>
+    <h2>Tables of Employees</h2>
+    <table id="empTable" border:1%>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Address</th>
+                <th>Salary</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+    <hr>
+</div>
+
+        <div>
+            <h2>Employee Details</h2>
+            <hr>
+            <input type="number" id="empId" placeholder="EmpId"><br>
+
+            <input type="text" id="empname" placeholder="Empname"><br>
+
+            <input type="text" id="empAdd" placeholder="EmpAdd"><br> 
+
+            <input type="number" id="empsalary" placeholder="EmpSalary"><br>
+
+            <button id="sub">SUBMIT</button>
+        </div>
+    </article>
+</body>
+</html>

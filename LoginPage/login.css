@@ -1,0 +1,60 @@
+.login-container {
+    max-width: 340px;
+    margin: 60px auto;
+    padding: 32px 28px 28px 28px;
+    border-radius: 16px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.18);
+    background: linear-gradient(135deg, #f8fafc 70%, #e3e9f0 100%);
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+.login-title {
+    text-align: center;
+    color: #333;
+    margin-bottom: 24px;
+    letter-spacing: 1px;
+}
+.login-input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 14px;
+    border: 1px solid #bfc9d1;
+    border-radius: 7px;
+    font-size: 1rem;
+    background: #fff;
+    transition: border 0.2s;
+}
+.login-input:last-of-type {
+    margin-bottom: 22px;
+}
+.login-buttons {
+    display: flex;
+    gap: 4%;
+    justify-content: space-between;
+}
+.login-btn {
+    flex: 1;
+    padding: 12px 0;
+    color: #fff;
+    border: none;
+    border-radius: 7px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.login-btn.signin {
+    background: linear-gradient(90deg,#00ddff 60%,#0056b3 100%);
+    margin-right: 4%;
+}
+.login-btn.signup {
+    background: linear-gradient(90deg,#28a745 60%,#218838 100%);
+}
+.login-btn.signout {
+    background: linear-gradient(90deg,#a40d8894 60%,#d07595 100%);
+}
+#message {
+    margin-top: 18px;
+    text-align: center;
+    color: #d32f2f;
+    font-weight: 500;
+}

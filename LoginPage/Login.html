@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoginPage</title>
+    <link rel="stylesheet" href="login.css">
+    <script src="login.js"></script>
+    
+    <script>
+        function SignIn() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            if (username && password) {
+                // Simulate a successful login
+                signIn(username, password);
+            } else {
+                showMessage("Please enter both username and password.");
+            }
+        }
+
+        function SignUp() {
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+           if (username && password) {
+                // Simulate a successful login
+                signUp(username, password);
+            } else {
+                showMessage("Please enter both username and password.");
+            }
+        }
+
+        function signOut() {
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+    const currentUser = localStorage.getItem('currentUser');
+    if (username === currentUser) {
+        localStorage.removeItem('currentUser');
+        document.getElementById('username').value = '';
+        document.getElementById('password').value = '';
+        showMessage("You have signed out successfully.", "#1976d2");
+    } else {
+        showMessage("You are not in the current session.");
+    }
+}
+    </script>
+</head>
+<body>
+    <div class="login-container">
+        <h2 class="login-title">Login Page</h2>
+        <input type="text" id="username" placeholder="Username" class="login-input">
+        <input type="password" id="password" placeholder="Password" class="login-input">
+        <div class="login-buttons">
+            <button onclick="SignIn()" class="login-btn signin">Sign In</button>
+            <button onclick="SignUp()" class="login-btn signup">Sign Up</button>
+            <button onclick="signOut()" class="login-btn signout">Sign Out</button>
+        </div>
+        <div id="message"></div>
+    </div>
+</body>
+</html>
